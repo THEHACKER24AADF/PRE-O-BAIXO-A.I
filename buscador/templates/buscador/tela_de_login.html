@@ -15,6 +15,38 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
+        .lgpd-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0 18px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+.lgpd-consent input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: #2dd4bf;
+    cursor: pointer;
+}
+
+.lgpd-consent a, .legal-footer a {
+    color: #2dd4bf;
+    text-decoration: none;
+}
+
+.lgpd-consent a:hover, .legal-footer a:hover {
+    text-decoration: underline;
+}
+
+.legal-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
         * {
             margin: 0;
             padding: 0;
@@ -272,6 +304,14 @@
             <!-- Formulário de Login Padrão -->
 <!-- Substitua a linha antiga por esta: -->
 <form method="POST" action="{% url 'processar_login' %}">                {% csrf_token %}
+    <label class="lgpd-consent">
+    <input type="checkbox" name="aceite_termos" required>
+    <span>
+        Li e concordo com os 
+        <a href="{% url 'termos_de_uso' %}" target="_blank">Termos de Uso</a> e a 
+        <a href="{% url 'politica_privacidade' %}" target="_blank">Política de Privacidade (LGPD)</a>.
+    </span>
+</label>
                 <div class="input-group">
                     <label for="username">Usuário ou E-mail</label>
                     <input type="text" id="username" name="username" class="input-field" placeholder="Digite seu e-mail..." required>
@@ -286,6 +326,11 @@
                     Entrar no Sistema <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </form>
+            <p class="legal-footer">
+    Ao continuar com o Google ou acessar a plataforma, você declara estar ciente dos nossos 
+    <a href="{% url 'termos_de_uso' %}" target="_blank">Termos de Uso</a> e 
+    <a href="{% url 'politica_privacidade' %}" target="_blank">Política de Privacidade</a>.
+</p>
         </div>
     </div>
 

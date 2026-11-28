@@ -1,8 +1,9 @@
+from pathlib import Path
 import os
 from dotenv import load_dotenv
-load_dotenv() # Isso força o Django a ler o .env na hora!
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+load_dotenv()
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Carrega explicitamente o .env da raiz do projeto

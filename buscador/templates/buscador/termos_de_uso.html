@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Uso - Preço Baixo A.I.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: #020617; color: #f8fafc; padding: 40px 20px; line-height: 1.7; }
+        .container { max-width: 850px; margin: 0 auto; background-color: #0f172a; padding: 45px; border-radius: 20px; border: 1px solid #1e293b; }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-bottom: 20px; }
+        .logo span { color: #2dd4bf; }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: 30px; margin-bottom: 10px; color: #f8fafc; }
+        .updated { color: #64748b; font-size: 14px; margin-bottom: 30px; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; color: #2dd4bf; margin-top: 28px; margin-bottom: 10px; }
+        p, li { color: #cbd5e1; font-size: 15px; margin-bottom: 10px; }
+        ul { margin-left: 20px; margin-bottom: 15px; }
+        .back-btn { display: inline-block; margin-top: 30px; padding: 12px 24px; background: linear-gradient(135deg, #2dd4bf, #34d399); color: #020617; text-decoration: none; border-radius: 10px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Preço Baixo <span>A.I.</span></div>
+        <h1>Termos de Uso</h1>
+        <p class="updated">Última atualização: Novembro de 2026</p>
+
+        <h2>1. Aceitação dos Termos</h2>
+        <p>Ao acessar e utilizar a plataforma <strong>Preço Baixo A.I.</strong>, você concorda integralmente com estes Termos de Uso e com a nossa Política de Privacidade. Caso não concorde com alguma condição, recomendamos que não utilize o serviço.</p>
+
+        <h2>2. Natureza do Serviço</h2>
+        <p>O Preço Baixo A.I. é um comparador inteligente de ofertas que coleta informações públicas de preços disponíveis na internet e utiliza inteligência artificial (Google Gemini API) para auxiliar na análise e comparação de produtos.</p>
+        <ul>
+            <li>A plataforma <strong>não realiza vendas diretas</strong>, não processa pagamentos e não se responsabiliza por entregas, garantias ou trocas.</li>
+            <li>Os preços, estoques e condições exibidos podem sofrer alterações a qualquer momento nas lojas de origem. O valor válido será sempre o apresentado no site do vendedor final.</li>
+            <li>As recomendações geradas pela inteligência artificial têm caráter informativo e de apoio à decisão, não constituindo garantia financeira ou comercial.</li>
+        </ul>
+
+        <h2>3. Cadastro e Conta do Usuário</h2>
+        <p>O acesso às funcionalidades do sistema pode ser feito por credenciais locais ou via autenticação <strong>Google OAuth 2.0</strong>. O usuário é responsável por manter a confidencialidade de sua senha e por todas as atividades realizadas em sua conta.</p>
+
+        <h2>4. Uso Adequado</h2>
+        <p>É proibido utilizar o Preço Baixo A.I. para fins ilícitos, tentar burlar mecanismos de autenticação, sobrecarregar o servidor com requisições automatizadas abusivas ou copiar o código-fonte sem autorização.</p>
+
+        <h2>5. Alterações nos Termos</h2>
+        <p>Estes termos podem ser atualizados periodicamente para refletir melhorias no sistema ou adequações legais. O uso contínuo da plataforma após eventuais alterações indica a ciência e concordância do usuário.</p>
+
+        <a href="{% url 'login' %}" class="back-btn">Voltar para o Login</a>
+    </div>
+</body>
+</html>

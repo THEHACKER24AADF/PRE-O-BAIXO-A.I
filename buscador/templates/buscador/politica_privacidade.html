@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade (LGPD) - Preço Baixo A.I.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: #020617; color: #f8fafc; padding: 40px 20px; line-height: 1.7; }
+        .container { max-width: 850px; margin: 0 auto; background-color: #0f172a; padding: 45px; border-radius: 20px; border: 1px solid #1e293b; }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-bottom: 20px; }
+        .logo span { color: #2dd4bf; }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: 30px; margin-bottom: 10px; color: #f8fafc; }
+        .updated { color: #64748b; font-size: 14px; margin-bottom: 30px; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; color: #2dd4bf; margin-top: 28px; margin-bottom: 10px; }
+        p, li { color: #cbd5e1; font-size: 15px; margin-bottom: 10px; }
+        ul { margin-left: 20px; margin-bottom: 15px; }
+        .back-btn { display: inline-block; margin-top: 30px; padding: 12px 24px; background: linear-gradient(135deg, #2dd4bf, #34d399); color: #020617; text-decoration: none; border-radius: 10px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Preço Baixo <span>A.I.</span></div>
+        <h1>Política de Privacidade e Proteção de Dados (LGPD)</h1>
+        <p class="updated">Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) — Novembro de 2026</p>
+
+        <h2>1. Dados Coletados</h2>
+        <p>Coletamos apenas os dados estritamente necessários para o funcionamento do <strong>Preço Baixo A.I.</strong> (princípio da necessidade — Art. 6º, III da LGPD):</p>
+        <ul>
+            <li><strong>Dados de autenticação:</strong> nome de usuário, e-mail e senha (armazenada em formato criptografado/hash) no cadastro local, ou nome e e-mail fornecidos via <strong>Google OAuth 2.0</strong> (não temos acesso à senha da sua conta Google).</li>
+            <li><strong>Dados de navegação na plataforma:</strong> termos pesquisados, produtos consultados e histórico de preços acompanhados.</li>
+        </ul>
+
+        <h2>2. Finalidade e Base Legal do Tratamento</h2>
+        <p>Tratamos seus dados com base no seu <strong>consentimento</strong> e na <strong>execução dos serviços solicitados</strong> (Art. 7º, I e V da LGPD) para:</p>
+        <ul>
+            <li>Autenticar e proteger o acesso à sua conta;</li>
+            <li>Salvar e exibir seu histórico de produtos e variação de preços;</li>
+            <li>Processar consultas de produtos por meio da API do Google Gemini para gerar recomendações de compra.</li>
+        </ul>
+
+        <h2>3. Compartilhamento com Terceiros</h2>
+        <p>O Preço Baixo A.I. <strong>não vende nem comercializa dados pessoais</strong>. A comunicação com serviços externos restringe-se ao Google Identity (para autenticação OAuth) e à Google Gemini API (apenas com os dados do produto pesquisado para gerar análises, sem envio de credenciais pessoais).</p>
+
+        <h2>4. Armazenamento e Segurança</h2>
+        <p>Os dados são armazenados em banco de dados protegido, com senhas protegidas por algoritmo de hash do framework Django e credenciais de API isoladas em variáveis de ambiente seguras. Os dados são mantidos enquanto sua conta permanecer ativa ou até a solicitação de exclusão.</p>
+
+        <h2>5. Seus Direitos como Titular (Art. 18 da LGPD)</h2>
+        <p>A qualquer momento, você pode solicitar:</p>
+        <ul>
+            <li>Confirmação da existência de tratamento e acesso aos seus dados;</li>
+            <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>Eliminação dos dados pessoais e exclusão definitiva da sua conta;</li>
+            <li>Revogação do consentimento anteriormente concedido.</li>
+        </ul>
+
+        <h2>6. Contato do Encarregado (DPO)</h2>
+        <p>Para dúvidas sobre esta política ou para exercer qualquer um dos seus direitos previstos na LGPD, entre em contato pelo e-mail: <strong>privacidade@precobaixoai.com.br</strong>.</p>
+
+        <a href="{% url 'login' %}" class="back-btn">Voltar para o Login</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Buscas - Preço Baixo A.I.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: #020617; color: #f8fafc; min-height: 100vh; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #1e293b;
+            background-color: #020617;
+        }
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            text-decoration: none;
+            color: #f8fafc;
+        }
+        .logo span { color: #2dd4bf; }
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+            transition: all 0.2s;
+        }
+        .nav-link:hover { border-color: #2dd4bf; color: #2dd4bf; }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: 28px; }
+        .subtitle { color: #94a3b8; font-size: 15px; margin-top: 4px; }
+
+        .btn-clear {
+            background: transparent;
+            color: #f87171;
+            border: 1px solid #7f1d1d;
+            padding: 9px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .btn-clear:hover { background-color: rgba(248, 113, 113, 0.12); }
+
+        .history-list { display: flex; flex-direction: column; gap: 12px; }
+        .history-card {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            transition: border-color 0.2s;
+        }
+        .history-card:hover { border-color: #334155; }
+        .term { font-size: 17px; font-weight: 600; color: #f8fafc; }
+        .date { font-size: 13px; color: #64748b; margin-top: 4px; }
+        .ai-tip {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 8px;
+            max-width: 520px;
+            line-height: 1.4;
+        }
+        .ai-tip strong { color: #2dd4bf; }
+
+        .actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .btn-search {
+            background: linear-gradient(135deg, #2dd4bf, #34d399);
+            color: #020617;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-delete {
+            background-color: #1e293b;
+            color: #94a3b8;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .btn-delete:hover { color: #f87171; background-color: #291d24; }
+
+        .empty-state {
+            background-color: #0f172a;
+            border: 1px dashed #1e293b;
+            border-radius: 16px;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .empty-state p { color: #94a3b8; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}" class="logo">Preço Baixo <span>A.I.</span></a>
+        <a href="{% url 'home' %}" class="nav-link">← Voltar para a Busca</a>
+    </header>
+
+    <main class="container">
+        <div class="header-row">
+            <div>
+                <h1>Histórico de Buscas</h1>
+                <p class="subtitle">Suas pesquisas recentes salvas na sua conta.</p>
+            </div>
+
+            {% if buscas %}
+            <form method="POST" action="{% url 'limpar_historico' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-clear">Limpar tudo</button>
+            </form>
+            {% endif %}
+        </div>
+
+        {% if buscas %}
+            <div class="history-list">
+                {% for item in buscas %}
+                <div class="history-card">
+                    <div>
+                        <div class="term">{{ item.termo }}</div>
+                        <div class="date">{{ item.data_busca|date:"d/m/Y \à\s H:i" }}</div>
+                        {% if item.dica_ia %}
+                            <p class="ai-tip">
+                                <strong>Dica da IA:</strong> {{ item.dica_ia|truncatechars:140 }}
+                            </p>
+                        {% endif %}
+                    </div>
+                    <div class="actions">
+                        <a href="{% url 'home' %}?q={{ item.termo|urlencode }}" class="btn-search">Buscar novamente</a>
+                        <form method="POST" action="{% url 'excluir_item_historico' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete" title="Remover do histórico">Excluir</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>Você ainda não realizou nenhuma busca no Preço Baixo A.I.</p>
+                <a href="{% url 'home' %}" class="btn-search">Fazer minha primeira busca</a>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>
